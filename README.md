@@ -138,13 +138,13 @@ weather-app/
 
 ## 🗺️ Current Data Implementation
 
-The current version uses a local dataset to demonstrate the application's weather interface and interactions.
+Synoptic currently uses a fixed local demonstration dataset; it is not a live weather service. The supported search entries are Jakarta, Bandung, Bali, Surabaya, Lampung, and Cikupa. Unsupported city names are reported instead of being assigned unrelated fallback weather.
 
 This means:
 
 - Weather information is based on predefined demonstration data.
 - City search works with supported local dataset entries.
-- Forecast information is intended for interface demonstration.
+- Hourly and daily forecast values are generated for interface demonstration and must not be used for travel, health, or safety decisions.
 - The application does not currently retrieve real-time weather information from an external weather service.
 
 ## 🔮 Future Improvements
