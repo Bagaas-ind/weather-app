@@ -129,7 +129,7 @@ export default function WeatherApp() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button onClick={() => setIsDark(!isDark)} className={`p-2 rounded-full ${glassPanel} text-white`}>
+            <button type="button" onClick={() => setIsDark(!isDark)} aria-label={isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"} aria-pressed={isDark} className={`p-2 rounded-full ${glassPanel} text-white`}>
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
             <button className={`p-2 rounded-full ${glassPanel} text-white`}>
@@ -142,13 +142,15 @@ export default function WeatherApp() {
         <form onSubmit={handleSearch} className="relative w-full max-w-xl mx-auto mb-10">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/50" />
           <input
-            type="text"
+            type="search"
+            aria-label="Cari kota"
+            autoComplete="off"
             placeholder="Cari kota..."
             value={city}
             onChange={(e) => setCity(e.target.value)}
             className="w-full bg-white/10 border border-white/20 text-white placeholder-white/50 rounded-full py-3 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-white/30 backdrop-blur-md transition-all shadow-md"
           />
-          <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-white/20 hover:bg-white/30 rounded-full transition">
+          <button type="submit" aria-label="Cari cuaca" disabled={loading} className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-white/20 hover:bg-white/30 rounded-full transition">
             {loading ? <Loader2 className="w-4 h-4 text-white animate-spin" /> : <Navigation className="w-4 h-4 text-white" />}
           </button>
         </form>
