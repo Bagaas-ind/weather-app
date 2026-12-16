@@ -55,7 +55,7 @@ export default function WeatherApp() {
       
       const hourlyData = Array.from({length: 6}).map((_, i) => ({
         time: `${String(12+i).padStart(2, '0')}:00`,
-        temp: cityData.temp + (Math.floor(Math.random() * 3) - 1),
+        temp: cityData.temp + [-1, 0, 1, 0, 1, -1][i],
         iconCode: cityData.condition.toLowerCase().includes("hujan") ? "cloud-rain" : "cloud-sun",
         rainChance: cityData.rainChance
       }));
