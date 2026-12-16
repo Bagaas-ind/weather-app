@@ -43,15 +43,25 @@ export default function WeatherApp() {
   const [weather, setWeather] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [isDark, setIsDark] = useState(true);
+  const [searchError, setSearchError] = useState("");
 
   const executeSearch = (searchCity: string) => {
-    if (!searchCity) return;
+    const normalizedCity = searchCity.trim().toLocaleLowerCase("id-ID");
+    if (!normalizedCity) {
+      setSearchError("Masukkan nama kota terlebih dahulu.");
+      return;
+    }
+    setCity(searchCity.trim());
+    if (!localDatabase[normalizedCity]) {
+      setWeather(null);
+      setSearchError("Kota belum tersedia dalam dataset demo. Coba Jakarta, Bandung, Bali, Surabaya, Lampung, atau Cikupa.");
+      setLoading(false);
+      return;
+    }
+    setSearchError("");
     setLoading(true);
-    setCity(searchCity);
-
     setTimeout(() => {
-      const searchKey = searchCity.toLowerCase();
-      const cityData = localDatabase[searchKey] || localDatabase["default"];
+      const cityData = localDatabase[normalizedCity];
       
       const hourlyData = Array.from({length: 6}).map((_, i) => ({
         time: `${String(12+i).padStart(2, '0')}:00`,
@@ -142,6 +152,7 @@ export default function WeatherApp() {
             {loading ? <Loader2 className="w-4 h-4 text-white animate-spin" /> : <Navigation className="w-4 h-4 text-white" />}
           </button>
         </form>
+        {searchError && <p role="alert" className="mx-auto -mt-6 mb-8 max-w-xl text-center text-sm font-medium text-amber-200">{searchError}</p>}
 
         {/* KONDISI 1: DASHBOARD AWAL */}
         {!weather ? (
