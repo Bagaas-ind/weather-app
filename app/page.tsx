@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { 
   Search, MapPin, CloudRain, Sun, Cloud, CloudSun, 
   Loader2, Menu, Moon, Activity, SunDim, Shirt, Navigation, Umbrella, Wind, Droplets
@@ -57,6 +57,11 @@ export default function WeatherApp() {
   const [loading, setLoading] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const [searchError, setSearchError] = useState("");
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+  }, []);
 
   const executeSearch = (searchCity: string) => {
     const normalizedCity = searchCity.trim().toLocaleLowerCase("id-ID");
@@ -73,7 +78,8 @@ export default function WeatherApp() {
     }
     setSearchError("");
     setLoading(true);
-    setTimeout(() => {
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => {
       const cityData = localDatabase[normalizedCity];
       
       const hourlyData = Array.from({length: 6}).map((_, i) => ({
@@ -97,6 +103,7 @@ export default function WeatherApp() {
         daily: dailyData,
       });
       setLoading(false);
+      searchTimer.current = null;
     }, 600);
   };
 
