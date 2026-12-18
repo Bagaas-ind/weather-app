@@ -152,7 +152,7 @@ export default function WeatherApp() {
             <button type="button" onClick={() => setIsDark(!isDark)} aria-label={isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"} aria-pressed={isDark} className={`p-2 rounded-full ${glassPanel} text-white`}>
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
-            <button className={`p-2 rounded-full ${glassPanel} text-white`}>
+            <button type="button" aria-label="Buka menu" className={`p-2 rounded-full ${glassPanel} text-white`}>
               <Menu className="w-5 h-5" />
             </button>
           </div>
