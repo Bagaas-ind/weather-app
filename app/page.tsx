@@ -97,7 +97,7 @@ export default function WeatherApp() {
       }));
 
       setWeather({
-        city: searchCity.charAt(0).toUpperCase() + searchCity.slice(1),
+        city: normalizedCity.replace(/\b\p{L}/gu, (letter) => letter.toLocaleUpperCase("id-ID")),
         current: cityData,
         hourly: hourlyData,
         daily: dailyData,
