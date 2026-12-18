@@ -26,7 +26,20 @@ const getBackgroundImage = (condition: string, isDark: boolean) => {
 // ==========================================
 // 2. DATABASE LOKAL & LOGIKA HUJAN
 // ==========================================
-const localDatabase: Record<string, any> = {
+interface CityWeather {
+  temp: number;
+  feelsLike: number;
+  condition: string;
+  wind: number;
+  humidity: number;
+  uv: number;
+  aqi: number;
+  rainChance: number;
+  outfit: string;
+  laundry: string;
+}
+
+const localDatabase: Record<string, CityWeather> = {
   "jakarta": { temp: 32, feelsLike: 35, condition: "Cerah Berawan", wind: 12, humidity: 75, uv: 8, aqi: 65, rainChance: 20, outfit: "Baju Tipis & Ringan", laundry: "Waktu tepat menjemur" },
   "bandung": { temp: 24, feelsLike: 26, condition: "Hujan Ringan", wind: 8, humidity: 85, uv: 3, aqi: 40, rainChance: 80, outfit: "Bawa Payung & Jaket", laundry: "Jangan jemur baju" },
   "bali": { temp: 30, feelsLike: 33, condition: "Cerah", wind: 15, humidity: 70, uv: 9, aqi: 30, rainChance: 10, outfit: "Baju Pantai & Kacamata", laundry: "Sangat aman untuk menjemur" },
